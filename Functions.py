@@ -222,11 +222,89 @@ add_numbers(a=1, c=3)'''
 
 #---------------
 
+'''def hi_everybody(my_list):
+    for name in my_list:
+        print("Hi,", name)
+
+hi_everybody(["Adam", "John", "Lucy"])'''
+
+'''def create_list(n):
+    my_list = []
+    for i in range(n):
+        my_list.append(i)
+    return my_list
+
+print(create_list(5))'''
+
+    
+
+#-------------
+#Scopes
+#-------------
+
+'''name = "Sravan" # name is variable created outside function
+def great():
+    print(name)
+great()  # we can access it from inside function '''
+
+'''#local scope
+def value():
+    x=10 # variable created inside function and can't accessed from outside of the function
+    print(x) #o/p - 10
+value()
+print(x) ## NameError: name 'x' is not defined '''
+
+#global-scope
+
+'''x=10 # vaiable created outside function ans x  is global variable 
+def value():
+    print(x) # give o/p value is 10
+value()
+print(x) # give o/p value is 10'''
 
 
+'''name = "sravan"
+def greet():
+    print("Good Morning", name)
+greet()    # o/p - Good Morning sravan'''
+
+#Enclosing scope
+'''def outer():
+    x = 20
+
+    def inner():
+        print(x)
+
+    inner()
+
+outer()''' # o/p is 20
+
+#buils in scopes
+'''print("Hello")
+numbers = [10, 20, 30]
+print(len(numbers)) o/p - 3
+print(sum(numbers)) o/p - 60 '''
 
 
+#global Keyword
+'''x = 10
+def change():
+    x = 20
+change()
+print(x) # O/p is 10 not 20 '''
 
+#Because Python creates a new local variable x inside the function instead of changing the global variable.
+
+#To change the global variable, use the global keyword.
+#The global keyword tells Python
+#"Use the global variable instead of creating a local variable."
+
+'''x = 10
+def change():
+    global x #global key word tells python "Use the global variable instead of creating a local variable."
+    x = 20
+change()
+print(x) # o/p is 20 '''
 
 
 

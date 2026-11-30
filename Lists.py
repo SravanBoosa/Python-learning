@@ -30,6 +30,7 @@ print(marks[1:4]) # prints till index 3 which is 95 from 64
 print(marks[1:]) # prints all elements
 print(marks[:3]) # prints till  index 2 which is 33
 print(marks[:])  # prints all values
+print(marks[::-1]# prints values in reverse order from ast to first
 print(marks[-5:-1]) ##prints from -5 to -2 values 87 to 95'''
 
 
@@ -77,8 +78,8 @@ print(ages)'''
 list.insert(0,9)
 print(list) # o/p - [9, 2, 1, 4]'''
 
-'''#5.remove - remove first occurrence of element
-list=[2,1,3,1,3,6,3]
+#5.remove - remove first occurrence of element
+'''list=[2,1,3,1,3,6,3]
 #list.remove(1) # provide element number to delete and it will remove first occurence element
 #print(list) # o/p [2,3,1.3.6.3]'''
 
@@ -89,8 +90,8 @@ print(list) # o/p- [2, 1, 1, 3, 6, 3]'''
 list.remove(5)
 print(list) # o/p [2,1,4]'''
 
-'''#6.pop - remove perticular element at index
-list=[2,5,1,4]
+#6.pop - remove perticular element at index
+'''list=[2,5,1,4]
 list.pop(3) # added index number 3 which meeans removes elelmt no3 which is last element and it's value  4
 print(list) # o/p [2,5,1] '''
 
@@ -174,7 +175,7 @@ print("Total count :", count)'''
 #Count high-CPU servers.
 #Calculate the average CPU usage.
 
-cpu_usage = [25, 80, 45, 90, 60, 95, 30, 75]
+'''cpu_usage = [25, 80, 45, 90, 60, 95, 30, 75]
 count=0
 total=0
 for cpu in cpu_usage:
@@ -185,7 +186,25 @@ for cpu in cpu_usage:
     total+=cpu
 average=total/len(cpu_usage)    
 print("Total high CPU servers:", count)
-print("Average CPU usage:", average)
+print("Average CPU usage:", average)'''
+
+
+list=[24,65,46,35]
+print(list[::-1]) #o/p [35, 46, 65, 24]
+list.extend([1,5,"haryaaksh","python",1,46])
+list.append(99)
+'''for i in list:
+    print(i)'''
+print(list)
+print(len(list)) #total 9 volues
+print(list.count(46)) # count is 2 (2 times occurs in list)
+del list[0] # deletes 0 element and it is 23
+print(list.pop()) # deleted last element
+print(list.pop(7)) #emoves eleement 7 which is value 1
+list.insert(0,7)
+print(list)
+
+
 
 
 
