@@ -189,20 +189,149 @@ print("Total high CPU servers:", count)
 print("Average CPU usage:", average)'''
 
 
-list=[24,65,46,35]
+'''list=[24,65,46,35]
 print(list[::-1]) #o/p [35, 46, 65, 24]
 list.extend([1,5,"haryaaksh","python",1,46])
 list.append(99)
-'''for i in list:
+for i in list:
     print(i)'''
-print(list)
+'''print(list)
 print(len(list)) #total 9 volues
 print(list.count(46)) # count is 2 (2 times occurs in list)
 del list[0] # deletes 0 element and it is 23
 print(list.pop()) # deleted last element
 print(list.pop(7)) #emoves eleement 7 which is value 1
 list.insert(0,7)
-print(list)
+print(list)'''
+
+#---------------------
+ # Listd with for loops practice
+#---------------------
+
+#1.
+'''servers = ["Web-Server", "DB-Server", "App-Server", "Nginx-Server", "Jenkins-Server"]
+for server in servers:
+    print(server)'''
+    
+#servers – stores the list of server names.
+#server is a variable that holds one list element during each iteration
+
+#2.print only even number ID's
+'''server_ids = [101, 102, 103, 104, 105, 106, 107, 108]
+for num in server_ids:
+    if(num%2 == 0):
+        print(num)
+print("THe above list printed even ID number")'''        
+
+#3.
+'''1. Use a for loop to iterate through the list.
+2. Print each service name with the message SERVICE CHECK.
+3. Use an if condition to check whether the service name is "Docker".
+4. If it is Docker, print Docker service requires special monitoring.
+5. For all other services, print Normal service monitoring.'''
+
+'''services = ["SSH", "Apache", "Docker", "Jenkins", "Nginx"]
+for service in services:
+    if (service == "Docker"):
+        print(service, "- service requires special monitoring")
+    else:
+        print(service, "- Normal service monitoring")'''      
+#Is Docker a variable or a string value
+#You need to handle two possibilities:
+# If the service is Docker.
+#Otherwise, for every other service.
+#
+
+
+#4. monitoring CPU utilization across Linux servers.
+#1. Use a for loop to iterate through the list.
+#2. If CPU usage is greater than or equal to 80, print HIGH CPU USAGE.
+#3. Otherwise, print NORMAL CPU USAGE.
+#4. Print the CPU value along with the message.
+
+'''cpu_usage = [25, 45, 85, 92, 60, 95, 35]
+for value in cpu_usage:
+    #print(value, "- CPU USAGE")
+    if (value >= 80):
+        print(value, "- HIGH CPU USAGE")
+    else:
+        print(value, "- NORMAL CPU USAGE")'''
+
+
+#5. monitoring disk utilization on Linux servers.
+
+#- If disk usage is greater than or equal to 90: print CRITICAL DISK USAGE.
+#- If disk usage is greater than or equal to 70 but less than 90: print WARNING DISK USAGE.
+#- Otherwise: print NORMAL DISK USAGE.
+
+'''disk_usage = [35, 65, 82, 95, 50, 90, 20]
+for value in disk_usage:
+    #print(value, "Disk Usage")
+    if(value >= 90):
+        print(value, "- CRITICAL DISK USAGE")
+   
+    elif(value<90 and value>=70): ## below comments for thsi line
+     
+         print(value, "- WARNING DISK USAGE")
+    else:
+         print(value, "- NORMAL DISK USAGE")'''
+         
+            
+#Both conditions must be true.
+
+#- Value must be greater than 90.
+#- Value must also be greater than or equal to 70.
+#Think of the three conditions:
+#- if: 90 or above.
+#- elif: 70 or above AND below 90.
+#- else: Everything below 70.
+
+#6. list of server memory utilization percentages.
+
+'''Conditions:
+1. Memory usage greater than or equal to 90 → CRITICAL MEMORY
+2. Memory usage greater than or equal to 75 but below 90 → WARNING MEMORY
+3. Memory usage below 75 → NORMAL MEMORY'''
+
+'''memory_usage = [40, 75, 88, 95, 60, 82, 30]
+for value in memory_usage:
+    #print(value, "- memory usage")
+    if(value>=90):
+        print(value, "- CRITICAL MEMORY")
+    elif(value>=75 and value<90):
+        print(value, "- WARNING MEMORY")
+    else:
+        print(value, "- NORMAL MEMORY")'''
+
+
+
+#7.CPU utilization values from five production servers.
+
+#Classification rules:
+#1. CPU usage greater than or equal to 90 → CRITICAL - Immediate attention required
+#2. CPU usage greater than or equal to 75 but below 90 → WARNING - Monitor server
+#3. CPU usage below 75 → HEALTHY - Server operating normally
+
+server_cpu = [45, 92, 78, 30, 85]
+for value in server_cpu:
+    #print(value)
+    if(value>=90):
+        print(value,"- CRITICAL - Immediate attention required")
+    elif(value>=75 and value<90):
+        print(value,"- WARNING - Monitor server")
+    else:
+        print(value,"- HEALTHY - Server operating normally")
+print("Server health monitoring completed")       
+
+
+
+
+
+
+
+
+
+
 
 
 
