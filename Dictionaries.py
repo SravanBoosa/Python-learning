@@ -138,24 +138,34 @@ print(info)
 #Count running and stopped instances separately.
 #Display the final counts.
 
-aws_instances = {
+'''aws_instances = {
     "Web01": "Running",
     "Web02": "Stopped",
     "DB01": "Running",
     "App01": "Stopped",
     "DB02": "Running"
-}
+}'''
 
-count=0
+'''count=0
 for item in aws_instances:
    print(item["Running"])
    print(item["stopped"])
    count += item
-print("Total count", count)
+print("Total count", count)'''
    
 
-
-
+info = {
+     "name" : "sravan",
+     "learn" : "coding",
+     "topics" : "python"
+}
+#info["name"] = "Haryaaksh" #replace
+#info["surname"] = "Boosa" # add new line
+#print(info)
+#print(info.keys()) # printis only keys
+#print(info.values()) # prints only values
+info.update({"job" : "cloud"})
+print(info)
 
 
 

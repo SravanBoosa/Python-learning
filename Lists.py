@@ -312,7 +312,7 @@ for value in memory_usage:
 #2. CPU usage greater than or equal to 75 but below 90 → WARNING - Monitor server
 #3. CPU usage below 75 → HEALTHY - Server operating normally
 
-server_cpu = [45, 92, 78, 30, 85]
+'''server_cpu = [45, 92, 78, 30, 85]
 for value in server_cpu:
     #print(value)
     if(value>=90):
@@ -321,10 +321,103 @@ for value in server_cpu:
         print(value,"- WARNING - Monitor server")
     else:
         print(value,"- HEALTHY - Server operating normally")
-print("Server health monitoring completed")       
+print("Server health monitoring completed")'''
+
+#8. 
+'''servers = [
+    ("Web-Server", 85),
+    ("DB-Server", 95),
+    ("App-Server", 45),
+    ("Jenkins-Server", 78)
+]
+
+for server_name,cpu_usage in servers:
+    #print(server_name, cpu_usage)
+    if( cpu_usage >= 80 ):
+        print( server_name, cpu_usage ,"- High CPU" )
+    else:
+        print( server_name, cpu_usage ,"- Normal CPU" ) '''
+ 
+#- server_name and cpu_usage as two loop variables.
+# Tuple unpacking to retrieve both values.        
+#Important concept: This is called tuple unpacking. 
+#Python automatically assigns the first value to server_name and the second value to cpu_usage.        
+
+# Imp - uisng % sign to print the % symbol in the output.
+'''servers = [
+    ("Web-Server", 65),
+    ("DB-Server", 92),
+    ("App-Server", 78),
+    ("Jenkins-Server", 45),
+    ("Nginx-Server", 88)
+]'''
+
+'''Your tasks:
+1. Use a for loop with two variables.
+2. Use if/elif/else conditions.
+3. Apply these rules:
+4. Print the server name, memory percentage and status. '''
+
+#Memory usage	Status
+#90% or above	CRITICAL
+#70% to below 90%	WARNING
+#Below 70%	NORMAL
+
+'''for server_name, memory_usage in servers:
+    #print(server_name,memory_usage, "%")
+    if(memory_usage>=90):
+        print(server_name,"-", memory_usage, "%","- CRITICAL")
+    elif(memory_usage>=70 and memory_usage<90):   
+        print(server_name,"-", memory_usage, "%","- WARNING")
+    else:
+        print(server_name,"-", memory_usage, "%","- NORMAL")''' 
 
 
+#Linux Service Monitoring
+'''services = [
+    ("SSH", "running"),
+    ("Apache", "stopped"),
+    ("Docker", "running"),
+    ("Jenkins", "failed"),
+    ("Nginx", "running")
+]
 
+#Service status	Output
+#running	SERVICE HEALTHY
+#stopped	SERVICE STOPPED
+#failed	SERVICE FAILURE – Immediate attention
+
+for server_name, status in services:
+    #print(server_name,"-", status)
+    if(status == "running"):
+        print(server_name,"-", "SERVICE HEALTHY") 
+    elif(status == "stopped"):
+        print(server_name,"-", "SERVICE STOPPED")  
+    else:
+        print(server_name,"-", "SERVICE FAILURE – Immediate attention") ''' 
+
+#4.Three-variable tuple unpacking
+#AWS EC2 Instance Health Monitoring
+'''instances = [
+    ("EC2-Web-01", "running", 45),
+    ("EC2-DB-01", "running", 92),
+    ("EC2-App-01", "stopped", 0),
+    ("EC2-Web-02", "running", 85),
+    ("EC2-DB-02", "stopped", 0)
+]
+
+for instance_name,instance_status,cpu_usage in instances:
+    #print(instance_name,instance_status,cpu_usage)
+    if(instance_status == "stopped"):
+        print(instance_name,"-","INSTANCE STOPPED")
+    elif(instance_status == "running" and cpu_usage>=90):
+        print(instance_name,"-","CRITICAL CPU")
+    else:   
+        print(instance_name,"-","INSTANCE HEALTHY")'''
+
+
+#5.Combined Linux Server Health Monitoring  
+#This question combines multiple variables, list iteration and nested conditions.
 
 
 
