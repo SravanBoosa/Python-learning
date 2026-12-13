@@ -164,17 +164,153 @@ info = {
 #print(info)
 #print(info.keys()) # printis only keys
 #print(info.values()) # prints only values
-info.update({"job" : "cloud"})
-print(info)
+'''info.update({"job" : "cloud"})
+print(info)'''
+
+
+#----------
+# dictionaries with for/if/elif
+#-----------
+
+'''1. Your tasks:
+1. Use a for loop to iterate through the dictionary.
+2. Print only the server names (keys).
+3. Do not print the server status (values).'''
 
 
 
+servers = {
+    "Web-Server": "running",
+    "DB-Server": "stopped",
+    "App-Server": "running",
+    "Jenkins-Server": "failed",
+    "Nginx-Server": "running"
+}
+
+
+'''for server_name in servers.keys():
+    print(server_name)'''
+
+# to print only server names user 1 variable
+
+'''#Small concept to remember
+- for key in servers: → iterates through keys. ex
+
+for server_name in servers.keys():
+    print(server_name)
+- for value in servers.values(): → iterates through values.
+for server_status in servers.values():
+    print(server_status)
+    
+- for key, value in servers.items(): → iterates through both.
+for server_name,server_status in servers.items():
+    print(server_name, ":", server_status)'''
+
+#using a single loop variable and without .items()
+    
+
+'''
+#2.services = {
+    "SSH": "running",
+    "Apache": "stopped",
+    "Docker": "running",
+    "Jenkins": "failed",
+    "Nginx": "running"
+}
+
+#1. Use a for loop.
+#2. Iterate through dictionary values only.
+#3. Print only the service statuses.
+#4. Do not print service names.
+
+for server_status in services.values():
+    print(server_status)'''
+
+
+#3.
+
+'''services = {
+    "SSH": "running",
+    "Apache": "stopped",
+    "Docker": "running",
+    "Jenkins": "stopped",
+    "Nginx": "running"
+}
+
+#Your tasks:
+#1. Use a for loop with two variables.
+#2. Use .items().
+#3. Apply an if/else condition:
+#   - If service status is "running" → print SERVICE RUNNING
+#   - Otherwise → print SERVICE STOPPED
+#4. Print the service name and corresponding status.
+
+for service_name,service_status in services.items():
+    #print(service_name,"-",service_status)
+    if(service_status == "running"):
+        print(service_name,"-","SERVICE RUNNING")
+    else:
+        print(service_name,"-","SERVICE STOPPED")   
+        
+#Important concept: You are now using the same tuple unpacking concept from list practice, 
+#but this time with dictionary key-value pairs.  '''
+
+#4.
+'''ec2_instances = {
+    "Web-01": "running",
+    "DB-01": "stopped",
+    "App-01": "terminated",
+    "Jenkins-01": "running",
+    "Nginx-01": "stopped"
+}
+
+#1. Use a for loop with two variables.
+#2. Use .items().
+#3. Apply if/elif/else:
+#   - "running" → INSTANCE RUNNING
+#   - "stopped" → INSTANCE STOPPED
+#   - Any other status → INSTANCE TERMINATED
+#4. Print instance name and status message.
+
+for instance_name,instance_status in ec2_instances.items():
+    #print(instance_name,"-",instance_status)
+    if(instance_status == "running"):
+        print(instance_name, "-", "INSTANCE RUNNING")
+    elif(instance_status == "stopped"):
+        print(instance_name, "-", "INSTANCE STOPPED")
+    else:
+        print(instance_name, "-", "INSTANCE TERMINATED")'''
+
+#5.
+
+'''server_disk = {
+    "Web-01": 45,
+    "DB-01": 95,
+    "App-01": 78,
+    "Jenkins-01": 65,
+    "Nginx-01": 88
+}
+
+#Disk usage	        Status
+#90% or above	    CRITICAL
+#70% to below 90%	WARNING
+#Below 70%	        NORMAL
+
+#4. Print the server_name, disk_usage and corresponding status.
+
+for server_name , disk_usage in server_disk.items():
+    if(disk_usage >=90): 
+        print(server_name,"_", disk_usage,"%", "CRITICAL")
+    elif(disk_usage>=70 and disk_usage<90):
+        print(server_name,"_", disk_usage,"%", "WARNING")
+    else:
+        print(server_name,"_", disk_usage,"%", "NORMAL")'''
+
+#6.
 
 
 
-
-
-
+    
 
 
 
