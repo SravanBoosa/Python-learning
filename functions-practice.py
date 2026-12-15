@@ -1,3 +1,55 @@
+'''def val(a,b):
+    return a+b
+print(val(5,9))'''    
+
+'''def val(b,a=5):
+    return a*b
+print(val(7))    
+print(val(5,8))'''
+
+
+'''def square(a):
+   s = a**2
+   return s # return a**2
+print(square(6))'''  
+
+'''def check_even(a):
+    even = (a%2==0)
+    if even:
+        return "even"
+    else:
+        return "odd"   
+print(check_even(7)) '''
+
+'''def find_largest(a,b):
+    if(a>b):
+        return a
+    else:
+        return b
+print(find_largest(15,25))
+print(find_largest(45, 15))'''
+
+'''def rectangle_area(l,b):
+    area = l*b
+    return area
+print(rectangle_area(5,7))'''
+
+
+'''Write a function called count_characters().
+
+Requirements:
+
+Take a string as a parameter.
+
+Count the number of characters in the string.
+
+Return the count.'''
+
+'''def count_characters(word):
+    return len(word)
+print(count_characters("python"))'''
+   
+
 #Question 1 — Write a function to check server status
 
 '''def check_server_status(status):
