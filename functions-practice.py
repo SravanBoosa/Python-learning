@@ -50,37 +50,67 @@ Return the count.'''
 print(count_characters("python"))'''
    
 
-#Question 1 — Write a function to check server status
+#Question 1 — Linux Server Disk Monitoring
 
-'''def check_server_status(status):
-    if(status == "running"):
-        return "Server is healthy"
+#Your team manages multiple Linux servers. You need to write a Python function that checks disk usage and identifies whether a server requires attention.
+
+'''def check_disk_usage(disk_usage):
+    if(disk_usage>=90):
+        return "CRITICAL"
+    elif(disk_usage>=70):
+        return "WARNING"
     else:
-         return "Server is not running"
-result = check_server_status("running")
-print(result)
-#result2 = check_server_status("stopped")
-#print(result2)'''
+        return "NORMAL"
+check = check_disk_usage(92)
+print("DISK USAGE",":",92,"%", check)'''
 
-#1.: Create a Python function to check server status
-'''def check_cpu_status(cpu): #A function parameter must be a variable name, not a fixed value.
-    if(cpu > 80):
-         return "WARNING: High CPU utilization"
+    
+#2.Your team monitors CPU utilization across multiple EC2 instances.
+#You need to create a reusable Python function to identify instances that require attention.
+
+'''def check_instance_health(instance_name,cpu_usage):
+    if(cpu_usage>=90):
+        return "CRITICAL"
+    elif(cpu_usage>=75):
+        return "WARNING"
     else:
-         return "OK: CPU utilization is normal"     
+        return "NORMAL"
+check = check_instance_health("web-server-01",95)      
+print("web-server-01 -","CPU: 95% -", check)
+check = check_instance_health("app-server-01",82) 
+print("app-server-01 -","CPU: 82% -", check)
+check = check_instance_health("db-server-01",45) 
+print("db-server-01 -","CPU: 45% -", check)'''
 
-result = check_cpu_status(85)
-print(result)''' 
 
-#2. : Linux server disk space monitoring
-def check_disk_usage(usage):
-    if(usage >= 90):
-        return "CRITICAL: Disk space almost full"
-    elif(usage >= 75):
-        return "WARNING: Disk usage is high"
-    else:
-         return "OK: Disk usage is normal"
-result = check_disk_usage(60) # usage' is to be defined in arguements ex (54)
-print(result)
-        
-#3.Functions + for loops + lists
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
