@@ -84,19 +84,150 @@ print("db-server-01 -","CPU: 45% -", check)'''
 
 
 
+#3.
+
+'''def check_memory_usage(server_name,memory_usage=80):
+   if(memory_usage>=90):
+        return "CRITICAL"
+   elif(memory_usage>=80):
+        return "WARNING"
+   else: 
+        return "NORMAL"
+
+check = check_memory_usage(server_name="linux-server-01", memory_usage=95)
+print("linux-server-01 -","Memory : 95%","-",check)
+check = check_memory_usage(server_name="linux-server-02", memory_usage=85)
+print("linux-server-02 -","Memory : 85%" ,"-",check)
+check = check_memory_usage(server_name="linux-server-03")
+print("linux-server-03 -","Memory : 80%","-",check)'''
+
+#_____________
+#4.Very Imp 
+#____________
+'''ec2_instances = {
+    "web-server-01": "running",
+    "app-server-01": "stopped",
+    "db-server-01": "running",
+    "test-server-01": "terminated"
+}
+
+
+Your task is to create a function that checks EC2 instance status and returns the appropriate health message.
+Requirements
+1. Create a function
+
+Function name:check_ec2_status()
+
+Accept two parameters:
+- instance_name
+- instance_status
+
+2. Apply these conditions
+EC2 status	Returned message
+running	Instance is healthy
+stopped	Instance is stopped
+terminated	Instance is terminated
+Any other status	Unknown instance status
+3. Use this dictionary
+ec2_instances = {    "web-server-01": "running",    "app-server-01": "stopped",    "db-server-01": "running",    "test-server-01": "terminated"}
+
+
+4. Use a for loop
+Iterate through the dictionary using .items().
+Pass the instance name and status to your function.
+
+5. Print the results
+Expected output:
+web-server-01 - Instance is healthy
+app-server-01 - Instance is stopped
+db-server-01 - Instance is healthy
+test-server-01 - Instance is terminated'''
+
+
+
+'''def check_ec2_status(instance_name,instance_status):
+        if(instance_status == "running"):
+           return "Instance is healthy"
+        elif(instance_status == "stopped"):
+           return "Instance is stopped"
+        elif(instance_status == "terminated"):
+           return "Instance is terminated"     
+        else:
+           return "Unknown instance status"
+ec2_instances = {
+    "web-server-01": "running",
+    "app-server-01": "stopped",
+    "db-server-01": "running",
+    "test-server-01": "terminated"
+}            
+for instance_name,instance_status in ec2_instances.items():
+  check = check_ec2_status(instance_name,instance_status)
+  print(instance_name, "-", check)'''
+
+
+#-----------
+#imp steps to write the code
+#Your function receives one instance name and one status at a time.
+#Dictionary stores multiple EC2 instances
+#For loop processes all instances
+#Function call inside the loop
+#The function receives the current instance information, evaluates it and returns a message.
+#This repeats for all four instances.
+
+'''Understand the execution flow
+1. Define the function
+
+check_ec2_status()
+
+2. Create the dictionary
+
+ec2_instances
+
+3. Iterate using for loop
+
+ec2_instances.items()
+
+4. Call the function
+
+check_ec2_status(instance_name, instance_status)
+
+5. Print the health message
+
+You need to organize the program into three parts:
+1. Create the EC2 dictionary.
+2. Create a function that checks one instance using its two parameters.
+3. Outside the function, iterate through the dictionary and call the function for every instance.'''
+#---------
+
+
+#5.Linux Server Disk Monitoring
+#Your team monitors disk utilization across multiple Linux servers. You receive disk usage information and need to identify which servers require attention.
+
+
+'''def check_disk_status(server_name,disk_usage):
+    if(disk_usage>=90):
+        return "CRITICAL"
+    elif(disk_usage>=70):
+        return "WARNING"
+    else: 
+        return "NORMAL"
+server_disk = [
+    ["web-server-01", 95],
+    ["app-server-01", 75],
+    ["db-server-01", 45],
+    ["backup-server-01", 92],
+    ["test-server-01", 60]
+]
+for server_name,disk_usage in server_disk:
+    check = check_disk_status(server_name,disk_usage)
+    print(server_name,"-","Disk:",disk_usage,"%","-",check)'''
 
 
 
 
+#6.AWS EC2 Monitoring using Dictionaries and Nested Loops
 
-
-
-
-
-
-
-
-
+    
 
 
 
