@@ -229,6 +229,42 @@ for server_name,disk_usage in server_disk:
 
     
 
+def check_ec2_health(environment, instance_name, status, cpu):
+    if(status == "stopped"):
+        return "INSTANCE STOPPED"
+    elif(status == "running" and cpu>=90):
+        return "CRITICAL"
+    elif(status == "running" and cpu>=75):
+        return "WARNING"
+    elif(status == "running" and cpu<75):
+        return "HEALTHY"
+    else:
+        return "UNKNOWN STATUS"
+ec2_data = {
+    "Production": {
+        "web-server-01": {"status": "running", "cpu": 95},
+        "app-server-01": {"status": "running", "cpu": 65},
+        "db-server-01": {"status": "stopped", "cpu": 0}
+    },
+    "Development": {
+        "dev-server-01": {"status": "running", "cpu": 45},
+        "test-server-01": {"status": "running", "cpu": 85}
+    }
+}
+
+for environment,instances in ec2_data.items():
+    print(environment)
+    print(instances)
+    for instance_name,details in instances.items():
+       print(instance_name)
+       print(details)
+       status = details["status"]
+       cpu = details["cpu"]   
+       print(status)
+       print(cpu)
+
+       check = check_ec2_health(environment, instance_name, status, cpu)
+       print(environment, "-", instance_name, "-", "CPU:", cpu, "%", "-", check)  
 
 
 
