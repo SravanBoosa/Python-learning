@@ -267,6 +267,30 @@ for environment,instances in ec2_data.items():
        print(environment, "-", instance_name, "-", "CPU:", cpu, "%", "-", check)  
 
 
+# important info to write the for loop , iner fro loop and extract items
+'''Understand how your program works  
+Step 1 – Outer loop  
+for environment, instances in ec2_data.items():
+Extracts Production and Development.
+
+Step 2 – Inner loop  
+for instance_name, details in instances.items():
+Extracts each EC2 instance and its details
+
+Step 3 – Extract dictionary values  
+status = details["status"]
+cpu = details["cpu"]
+Gets the instance status and CPU utilization.
+
+Step 4 – Call the function  
+check = check_ec2_health(
+    environment, instance_name, status, cpu
+)
+Passes the four arguments to your function.
+
+Step 5 – Return and print  
+The function evaluates the conditions and returns the health status for each instance.''''
+#----------------------------------
 
 
 
