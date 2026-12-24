@@ -54,6 +54,42 @@ except ValueError:
     print("Invalid cpu_usage value")
 print("Monitoring Completed")'''    
 
+
+#4. Multiple except blocks - Server memory usage
+
+'''memory_usage="abc"
+try:
+    memory=int(memory_usage)
+    result=100/memory
+    print(result)
+except ValueError:
+    print("Invalid memory usage value")
+except ZeroDividionError:
+    print("Memory usage cannot be zero")'''
     
+
+#5.monitor disk utilization on an AWS EC2 instance.
+
+'''disk_usage="85"
+try:
+    disk=int(disk_usage)
+except ValueError:
+    print("Invalid Disk usage")
+else:
+    print("Disk Usage:", disk)
+    print("Disk monitoring successful")'''
+
+
+
+
+
+    
+
+
+
+
+
+
+
     
     
