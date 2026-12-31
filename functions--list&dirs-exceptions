@@ -1,0 +1,37 @@
+#1.CPU monitoring
+# def check_cpu(cpu_usage):
+#     if (cpu_usage > 80):
+#         return"HIGH"
+#     else:
+#         return "NORMAL"
+    
+# check_status = check_cpu(90)
+# print(check_status)         
+    
+#   Calls the function with 90.
+# - Function returns "HIGH".
+# - Stores "HIGH" in check_status. 
+
+#2.Memory monitoring
+# def check_memory(memory_usage):
+#     if (memory_usage > 75):
+#         return "WARNING"
+#     else:
+#         return "HEALTHY"
+# memory_status = check_memory(65)
+# print(memory_status)
+# 
+# 3.Production-style disk monitoring
+# def check_disk(disk_usage):     
+#     if (disk_usage>90):
+#         return "CRITICAL"
+#     elif (disk_usage>80):
+#         return "WARNING"
+#     else:
+#         return "NORMAL"
+# disk_status = check_disk(85)
+# print(disk_status)   
+      
+#4.
+
+    
