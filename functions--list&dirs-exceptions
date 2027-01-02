@@ -32,6 +32,14 @@
 # disk_status = check_disk(85)
 # print(disk_status)   
       
-#4.
+#4. 
+def monitor_cpu():
+    cpu_usage = 90
+    if (cpu_usage > 80):
+        return "HIGH"
+    else:
+        return "NORMAL"
+cpu_status = monitor_cpu()
+print(cpu_status)    
 
     
